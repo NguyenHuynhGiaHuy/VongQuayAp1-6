@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "Winner": {
+      "title": "Winner",
+      "description": "Ghi nhận bé chơi vòng quay trúng quà 1/6",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Mã trúng thưởng"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Họ tên bé"
+        },
+        "prize": {
+          "type": "string",
+          "description": "Tên phần quà trúng giải"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Thời gian trúng định dạng chuỗi"
+        },
+        "sheetSynced": {
+          "type": "boolean",
+          "description": "Đã được ghi nhận vào Google Sheet chưa"
+        }
+      },
+      "required": ["id", "fullName", "prize", "timestamp"]
+    },
+    "Config": {
+      "title": "Backend Config",
+      "description": "Cấu hình Google Sheets dùng chung cho backend",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Định danh cấu hình"
+        },
+        "spreadsheetUrl": {
+          "type": "string",
+          "description": "Đường dẫn Google Sheets"
+        },
+        "sheetTabName": {
+          "type": "string",
+          "description": "Tên tab"
+        },
+        "accessToken": {
+          "type": "string",
+          "description": "Google auth token dùng để đồng bộ auto"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian cập nhật"
+        }
+      },
+      "required": ["spreadsheetUrl", "sheetTabName"]
+    }
+  },
+  "firestore": {
+    "winners/{winnerId}": {
+      "schema": "Winner",
+      "description": "Danh sách các bé trúng thưởng"
+    },
+    "config/{configId}": {
+      "schema": "Config",
+      "description": "Cấu hình chia sẻ của ban tổ chức"
+    }
+  }
+}

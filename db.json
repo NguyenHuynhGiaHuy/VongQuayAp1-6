@@ -1,0 +1,28 @@
+{
+  "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1nS0t1v6eJSOLyKmY-32LfqNEYDnKlNeNUGoL000Sh3k/edit?usp=sharing",
+  "sheetTabName": "Trúng thưởng",
+  "winners": [
+    {
+      "id": "LW-996901",
+      "fullName": "Lượt thứ 2",
+      "phoneNumber": "-",
+      "email": "-",
+      "prize": "Giấy note dạ quang",
+      "timestamp": "30/05/2026 08:53:16",
+      "sheetSynced": true
+    },
+    {
+      "id": "LW-989034",
+      "fullName": "Lượt thứ 1",
+      "phoneNumber": "-",
+      "email": "-",
+      "prize": "Voucher Mua 2 tặng 1",
+      "timestamp": "30/05/2026 08:53:09",
+      "sheetSynced": true
+    }
+  ],
+  "config": {
+    "soundEffectsEnabled": true,
+    "logoUrl": ""
+  }
+}

@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidWinner(data) {
+      return data.id is string
+        && data.fullName is string
+        && data.fullName.size() > 0
+        && data.fullName.size() <= 200
+        && data.prize is string
+        && data.prize.size() > 0
+        && data.timestamp is string;
+    }
+
+    // 2. Winners Collection Rules - Public read, write and delete
+    match /winners/{winnerId} {
+      allow get, list, delete: if true;
+      allow create: if isValidId(winnerId) && isValidWinner(request.resource.data);
+      allow update: if request.auth != null; // Admin can modify entries if needed
+    }
+
+    // 3. Configurations Rules
+    match /config/{configId} {
+      allow read, get: if true;
+      allow create, update: if request.auth != null; // Only authenticated backend/organizer can update settings
+      allow delete: if request.auth != null;
+    }
+  }
+}

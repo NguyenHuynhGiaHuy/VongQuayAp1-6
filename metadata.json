@@ -1,0 +1,8 @@
+{
+  "name": "Lucky Wheel Sheets Sync",
+  "description": "Vòng quay may mắn lưu trữ danh sách trúng thưởng tự động vào Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
